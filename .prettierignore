@@ -1,0 +1,8 @@
+node_modules
+build
+dist
+*.zip
+gschemas.compiled
+package-lock.json
+CHANGELOG.md
+docs

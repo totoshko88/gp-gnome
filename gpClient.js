@@ -50,7 +50,8 @@ const PERMISSION_ERROR_PATTERNS = [
 ];
 
 // Permission error message
-const PERMISSION_ERROR_MESSAGE = 'GlobalProtect is running under a different user account. Please run the command as the correct user or restart GlobalProtect.';
+const PERMISSION_ERROR_MESSAGE =
+    'GlobalProtect is running under a different user account. Please run the command as the correct user or restart GlobalProtect.';
 
 /**
  * GlobalProtect CLI client wrapper
@@ -225,9 +226,10 @@ export class GlobalProtectClient {
         }
 
         if (statusCallback) {
-            const message = retryCount > 0
-                ? `Retrying connection (attempt ${retryCount + 1})...`
-                : 'Initiating connection...';
+            const message =
+                retryCount > 0
+                    ? `Retrying connection (attempt ${retryCount + 1})...`
+                    : 'Initiating connection...';
             statusCallback('connecting', message);
         }
 
@@ -240,7 +242,10 @@ export class GlobalProtectClient {
         const output = result.stdout + result.stderr;
 
         // Handle "already established" CLI bug
-        if (output.includes('already established') || output.includes('Unable to establish a new GlobalProtect connection')) {
+        if (
+            output.includes('already established') ||
+            output.includes('Unable to establish a new GlobalProtect connection')
+        ) {
             if (retryCount < MAX_RETRY_COUNT) {
                 await this._delay(RETRY_DELAY_MS);
                 return this.connect(portal, statusCallback, retryCount + 1, username);
@@ -265,7 +270,12 @@ export class GlobalProtectClient {
             if (statusCallback) {
                 statusCallback('mfa-waiting', 'Waiting for authentication...');
             }
-            return {success: true, message: 'Waiting for MFA authentication', mfaRequired: true, mfaFailed: false};
+            return {
+                success: true,
+                message: 'Waiting for MFA authentication',
+                mfaRequired: true,
+                mfaFailed: false
+            };
         }
 
         if (!result.success) {
@@ -282,7 +292,14 @@ export class GlobalProtectClient {
 
     _detectMfaInProgress(stdout, stderr) {
         const output = (stdout + stderr).toLowerCase();
-        const patterns = ['waiting for authentication', 'authenticate', 'browser', 'saml', 'multi-factor', 'mfa'];
+        const patterns = [
+            'waiting for authentication',
+            'authenticate',
+            'browser',
+            'saml',
+            'multi-factor',
+            'mfa'
+        ];
         return patterns.some(pattern => output.includes(pattern));
     }
 
@@ -294,7 +311,9 @@ export class GlobalProtectClient {
 
     _detectConnectionSuccess(stdout) {
         const output = stdout.toLowerCase();
-        return ['connected', 'connection established', 'successfully connected'].some(pattern => output.includes(pattern));
+        return ['connected', 'connection established', 'successfully connected'].some(pattern =>
+            output.includes(pattern)
+        );
     }
 
     /**
@@ -306,7 +325,10 @@ export class GlobalProtectClient {
         const result = await this._executeCommand(['disconnect'], COMMAND_TIMEOUT_DEFAULT);
         const output = result.stdout + result.stderr;
 
-        if (output.includes('already established') || output.includes('Unable to establish a new GlobalProtect connection')) {
+        if (
+            output.includes('already established') ||
+            output.includes('Unable to establish a new GlobalProtect connection')
+        ) {
             if (retryCount < MAX_RETRY_COUNT) {
                 await this._delay(RETRY_DELAY_MS);
                 return this.disconnect(retryCount + 1);
@@ -366,7 +388,14 @@ export class GlobalProtectClient {
             throw new Error('No details available');
         }
 
-        const details = {connected: false, portal: null, gateway: null, username: null, gatewayIp: null, assignedIp: null};
+        const details = {
+            connected: false,
+            portal: null,
+            gateway: null,
+            username: null,
+            gatewayIp: null,
+            assignedIp: null
+        };
 
         if (result.stdout) {
             const lines = result.stdout.split('\n');
@@ -383,7 +412,11 @@ export class GlobalProtectClient {
                 // Match "Gateway Name:" or "Gateway:"
                 if (lowerLine.includes('gateway name:')) {
                     details.gateway = trimmed.split(':')[1]?.trim() || null;
-                } else if (lowerLine.includes('gateway:') && !lowerLine.includes('gateway ip') && !lowerLine.includes('gateway description')) {
+                } else if (
+                    lowerLine.includes('gateway:') &&
+                    !lowerLine.includes('gateway ip') &&
+                    !lowerLine.includes('gateway description')
+                ) {
                     details.gateway = trimmed.split(':')[1]?.trim() || null;
                 }
                 if (lowerLine.includes('user:') || lowerLine.includes('username:')) {
@@ -409,10 +442,16 @@ export class GlobalProtectClient {
         const output = result.stdout + result.stderr;
 
         if (!result.success && this._isPermissionError(output)) {
-            throw new Error('GlobalProtect is running under a different user account. Please run the command as the correct user or restart GlobalProtect.');
+            throw new Error(
+                'GlobalProtect is running under a different user account. Please run the command as the correct user or restart GlobalProtect.'
+            );
         }
 
-        if (output.toLowerCase().includes('successful') || output.toLowerCase().includes('success') || output.toLowerCase().includes('complete')) {
+        if (
+            output.toLowerCase().includes('successful') ||
+            output.toLowerCase().includes('success') ||
+            output.toLowerCase().includes('complete')
+        ) {
             return result.stdout || result.stderr || 'Network rediscovery completed';
         }
 
@@ -428,18 +467,27 @@ export class GlobalProtectClient {
         const output = result.stdout + result.stderr;
 
         if (!result.success && this._isPermissionError(output)) {
-            throw new Error('GlobalProtect is running under a different user account. Please run the command as the correct user or restart GlobalProtect.');
+            throw new Error(
+                'GlobalProtect is running under a different user account. Please run the command as the correct user or restart GlobalProtect.'
+            );
         }
 
-        if (output.includes('already established') || output.includes('Unable to establish a new GlobalProtect connection')) {
+        if (
+            output.includes('already established') ||
+            output.includes('Unable to establish a new GlobalProtect connection')
+        ) {
             if (retryCount < MAX_RETRY_COUNT) {
                 await this._delay(RETRY_DELAY_MS);
                 return this.resubmitHip(retryCount + 1);
             }
         }
 
-        if (output.toLowerCase().includes('successful') || output.toLowerCase().includes('success') ||
-            output.toLowerCase().includes('submitted') || output.toLowerCase().includes('complete')) {
+        if (
+            output.toLowerCase().includes('successful') ||
+            output.toLowerCase().includes('success') ||
+            output.toLowerCase().includes('submitted') ||
+            output.toLowerCase().includes('complete')
+        ) {
             return result.stdout || result.stderr || 'HIP resubmission completed';
         }
 
@@ -459,11 +507,18 @@ export class GlobalProtectClient {
         const output = result.stdout + result.stderr;
 
         if (!result.success && this._isPermissionError(output)) {
-            throw new Error('GlobalProtect is running under a different user account. Please run the command as the correct user or restart GlobalProtect.');
+            throw new Error(
+                'GlobalProtect is running under a different user account. Please run the command as the correct user or restart GlobalProtect.'
+            );
         }
 
-        if (output.toLowerCase().includes('complete') || output.toLowerCase().includes('collection complete') ||
-            output.includes('.tgz') || output.includes('saved to') || output.includes('support file')) {
+        if (
+            output.toLowerCase().includes('complete') ||
+            output.toLowerCase().includes('collection complete') ||
+            output.includes('.tgz') ||
+            output.includes('saved to') ||
+            output.includes('support file')
+        ) {
             const match = output.match(/saved to (.+\.tgz)/i);
             if (match) {
                 return `Logs collected successfully.\nFile: ${match[1]}`;
@@ -492,7 +547,11 @@ export class GlobalProtectClient {
                     if (parts.length >= 2) {
                         currentGatewayName = parts.slice(1).join(':').trim();
                     }
-                } else if (lowerLine.includes('gateway:') && !lowerLine.includes('gateway ip') && !lowerLine.includes('gateway description')) {
+                } else if (
+                    lowerLine.includes('gateway:') &&
+                    !lowerLine.includes('gateway ip') &&
+                    !lowerLine.includes('gateway description')
+                ) {
                     const parts = trimmed.split(':');
                     if (parts.length >= 2) {
                         currentGatewayAddress = parts.slice(1).join(':').trim();
@@ -501,7 +560,8 @@ export class GlobalProtectClient {
             }
 
             for (const gateway of gateways) {
-                gateway.current = currentGatewayName === gateway.name ||
+                gateway.current =
+                    currentGatewayName === gateway.name ||
                     currentGatewayName === gateway.address ||
                     currentGatewayAddress === gateway.address;
             }
@@ -519,7 +579,10 @@ export class GlobalProtectClient {
             throw new TypeError('Gateway must be a non-empty string');
         }
 
-        const result = await this._executeCommand(['set-preferred-gateway', gateway], COMMAND_TIMEOUT_DEFAULT);
+        const result = await this._executeCommand(
+            ['set-preferred-gateway', gateway],
+            COMMAND_TIMEOUT_DEFAULT
+        );
         const output = result.stdout + result.stderr;
 
         if (output.toLowerCase().includes('success') || output.toLowerCase().includes('set')) {
@@ -539,9 +602,10 @@ export class GlobalProtectClient {
         }
 
         if (statusCallback) {
-            const message = retryCount > 0
-                ? `Retrying gateway connection (attempt ${retryCount + 1})...`
-                : 'Connecting to gateway...';
+            const message =
+                retryCount > 0
+                    ? `Retrying gateway connection (attempt ${retryCount + 1})...`
+                    : 'Connecting to gateway...';
             statusCallback('connecting', message);
         }
 
@@ -556,7 +620,10 @@ export class GlobalProtectClient {
         const result = await this._executeCommand(args, COMMAND_TIMEOUT_MFA);
         const output = result.stdout + result.stderr;
 
-        if (output.includes('already established') || output.includes('Unable to establish a new GlobalProtect connection')) {
+        if (
+            output.includes('already established') ||
+            output.includes('Unable to establish a new GlobalProtect connection')
+        ) {
             if (retryCount < MAX_RETRY_COUNT) {
                 // Disconnect first before retrying — the daemon still holds the session
                 try {
@@ -577,7 +644,10 @@ export class GlobalProtectClient {
         const success = output.toLowerCase().includes('connected') || result.success;
 
         if (statusCallback) {
-            statusCallback(success ? 'connected' : 'failed', success ? 'Connected to gateway' : 'Connection failed');
+            statusCallback(
+                success ? 'connected' : 'failed',
+                success ? 'Connected to gateway' : 'Connection failed'
+            );
         }
 
         return {success: success, message: result.stdout || result.stderr || 'Connected to gateway'};

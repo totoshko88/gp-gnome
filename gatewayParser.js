@@ -19,7 +19,11 @@ export function parseManualGatewayOutput(output) {
         if (addressIndex >= 0) {
             const name = parts.slice(0, addressIndex).join(' ').trim();
             const address = parts[addressIndex];
-            const preferredText = parts.slice(addressIndex + 1).join(' ').trim().toLowerCase();
+            const preferredText = parts
+                .slice(addressIndex + 1)
+                .join(' ')
+                .trim()
+                .toLowerCase();
 
             gateways.push({
                 name: name || address,
