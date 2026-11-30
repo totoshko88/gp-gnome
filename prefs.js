@@ -9,7 +9,10 @@
 import Adw from 'gi://Adw';
 import Gio from 'gi://Gio';
 import Gtk from 'gi://Gtk';
-import {ExtensionPreferences, gettext as _} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
+import {
+    ExtensionPreferences,
+    gettext as _
+} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 
 function isValidPortal(address) {
     if (!address || address.trim().length === 0) return false;
@@ -92,15 +95,19 @@ export default class GlobalProtectPreferences extends ExtensionPreferences {
             title: _('About')
         });
 
-        aboutGroup.add(new Adw.ActionRow({
-            title: 'gp-gnome',
-            subtitle: `Version ${this.metadata['version-name'] ?? ''} | Anton Isaiev`
-        }));
+        aboutGroup.add(
+            new Adw.ActionRow({
+                title: 'gp-gnome',
+                subtitle: `Version ${this.metadata['version-name'] ?? ''} | Anton Isaiev`
+            })
+        );
 
-        aboutGroup.add(new Adw.ActionRow({
-            title: _('Repository'),
-            subtitle: 'github.com/totoshko88/gp-gnome'
-        }));
+        aboutGroup.add(
+            new Adw.ActionRow({
+                title: _('Repository'),
+                subtitle: 'github.com/totoshko88/gp-gnome'
+            })
+        );
 
         page.add(aboutGroup);
         window.add(page);
