@@ -46,3 +46,4 @@ local.conf
 
 # Screenshots directory (keep all images for documentation)
 # docs/screenshots/ - images are tracked for README
+__pycache__/
