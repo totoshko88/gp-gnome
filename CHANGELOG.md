@@ -7,12 +7,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-<!-- Planned (not yet implemented; not a Keep a Changelog category):
-- Multiple portal support
-- Connection profiles
-- Statistics tracking
-- Additional language translations
--->
 
 ## [1.5.2] - 2026-11-01
 
