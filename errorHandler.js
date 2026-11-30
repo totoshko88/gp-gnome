@@ -45,11 +45,7 @@ export class ErrorHandler {
      * @param {Function} options.uiCallback - Optional callback for UI updates
      */
     static handle(error, context, options = {}) {
-        const {
-            notify = true,
-            log = true,
-            uiCallback = null
-        } = options;
+        const {notify = true, log = true, uiCallback = null} = options;
 
         const userMessage = this._getUserMessage(error);
 
@@ -78,9 +74,11 @@ export class ErrorHandler {
         const message = error.message || error.toString();
         const lowerMessage = message.toLowerCase();
 
-        if (lowerMessage.includes('not installed') ||
+        if (
+            lowerMessage.includes('not installed') ||
             lowerMessage.includes('not in path') ||
-            lowerMessage.includes('command not found')) {
+            lowerMessage.includes('command not found')
+        ) {
             return 'GlobalProtect CLI is not installed or not in PATH';
         }
 
@@ -88,9 +86,11 @@ export class ErrorHandler {
             return 'Operation timed out. Please try again.';
         }
 
-        if (lowerMessage.includes('authentication') ||
+        if (
+            lowerMessage.includes('authentication') ||
             lowerMessage.includes('auth') ||
-            lowerMessage.includes('credentials')) {
+            lowerMessage.includes('credentials')
+        ) {
             return 'Authentication failed. Please check your credentials.';
         }
 
@@ -98,25 +98,27 @@ export class ErrorHandler {
             return 'Invalid portal address or portal unreachable';
         }
 
-        if (lowerMessage.includes('network') ||
+        if (
+            lowerMessage.includes('network') ||
             lowerMessage.includes('connection refused') ||
-            lowerMessage.includes('unreachable')) {
+            lowerMessage.includes('unreachable')
+        ) {
             return 'Network error. Please check your connection.';
         }
 
-        if (lowerMessage.includes('permission') ||
-            lowerMessage.includes('access denied')) {
+        if (lowerMessage.includes('permission') || lowerMessage.includes('access denied')) {
             return 'Permission denied. You may need administrator privileges.';
         }
 
-        if (lowerMessage.includes('mfa') ||
+        if (
+            lowerMessage.includes('mfa') ||
             lowerMessage.includes('multi-factor') ||
-            lowerMessage.includes('2fa')) {
+            lowerMessage.includes('2fa')
+        ) {
             return 'Multi-factor authentication required or failed';
         }
 
-        if (lowerMessage.includes('configuration') ||
-            lowerMessage.includes('config')) {
+        if (lowerMessage.includes('configuration') || lowerMessage.includes('config')) {
             return 'Configuration error. Please check your settings.';
         }
 
