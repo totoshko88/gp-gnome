@@ -2,6 +2,7 @@
 // Ported from the legacy .eslintrc.json (ESLint 8, EOL). Flat config does not
 // read .eslintignore, so the ignore globs live in the `ignores` block below.
 import js from '@eslint/js';
+import prettier from 'eslint-config-prettier';
 
 export default [
     {
@@ -117,5 +118,6 @@ export default [
                 }
             ]
         }
-    }
+    },
+    prettier
 ];

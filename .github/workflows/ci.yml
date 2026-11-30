@@ -23,6 +23,9 @@ jobs:
       - name: Run ESLint
         run: npm run lint
 
+      - name: Check formatting (Prettier)
+        run: npm run format:check
+
   test:
     runs-on: ubuntu-latest
     steps:
